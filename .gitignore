@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pt
+*.mp4
+*.jpg
+*.ipynb
