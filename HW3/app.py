@@ -1,5 +1,6 @@
 # Streamlit deployment link: https://share.streamlit.io/... (Please paste your deployment URL here)
 
+import os
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -40,9 +41,10 @@ st.markdown("""
 # Load Data and Train Models
 @st.cache_resource
 def load_data_and_train():
-    train_path = "raw_train.csv"
-    val_path = "raw_val.csv"
-    test_path = "raw_test.csv"
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    train_path = os.path.join(base_dir, "raw_train.csv")
+    val_path = os.path.join(base_dir, "raw_val.csv")
+    test_path = os.path.join(base_dir, "raw_test.csv")
     
     train_df = pd.read_csv(train_path)
     val_df = pd.read_csv(val_path)
